@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formula Data Scraper - Pharmacompass</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="authContainer" class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h1>💊 Formula Scraper</h1>
+                <p>Pharmaceutical Data Extraction Tool</p>
+            </div>
+
+            <div id="loginForm" class="form-section">
+                <h2>Login</h2>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginUsername">Username:</label>
+                        <input type="text" id="loginUsername" name="username" placeholder="e.g., user" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password:</label>
+                        <input type="password" id="loginPassword" name="password" placeholder="e.g., password" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Login</button>
+                </form>
+                <p class="form-toggle">Don't have an account? <a href="#" onclick="toggleForms()">Register</a></p>
+            </div>
+
+            <div id="registerForm" class="form-section hidden">
+                <h2>Register</h2>
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label for="regUsername">Username:</label>
+                        <input type="text" id="regUsername" name="username" placeholder="Choose a username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password:</label>
+                        <input type="password" id="regPassword" name="password" placeholder="At least 6 characters" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Register</button>
+                </form>
+                <p class="form-toggle">Already have an account? <a href="#" onclick="toggleForms()">Login</a></p>
+            </div>
+
+            <div id="authError" class="error hidden"></div>
+        </div>
+    </div>
+
+    <div id="mainContainer" class="container hidden">
+        <div class="header">
+            <h1>💊 Formula Data Scraper</h1>
+            <p>Search and extract data from Pharmacompass</p>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="form-section">
+            <form id="scraperForm">
+                <div class="form-group">
+                    <label for="formulaName">Enter Formula/Compound Name:</label>
+                    <input 
+                        type="text" 
+                        id="formulaName" 
+                        name="formulaName" 
+                        placeholder="e.g., Aspirin, Paracetamol, Ibuprofen"
+                        required
+                    >
+                </div>
+                <button type="submit" class="btn-submit">Search</button>
+            </form>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Searching for data...</p>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+
+        <div id="results" class="results-section hidden">
+            <div class="results-header">
+                <h2>Results</h2>
+                <span class="result-count" id="resultCount"></span>
+            </div>
+            <div class="table-wrapper">
+                <table id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Manufacturer</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Description</th>
+                            <th>Link</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+            </div>
+            <div class="results-actions">
+                <button class="btn-reset" onclick="resetForm()">New Search</button>
+                <button class="btn-export" onclick="exportToCSV()">Export CSV</button>
+            </div>
+        </div>
+
+        <div id="noResults" class="no-results hidden">
+            <p>No results found. Try a different search term.</p>
+            <button class="btn-reset" onclick="resetForm()">Try Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
